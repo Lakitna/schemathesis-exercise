@@ -1,0 +1,3 @@
+[phases.coverage]
+# Disabled for training purposes: Reduce technical noise so we can focus on functional stuff.
+unexpected-methods = []
