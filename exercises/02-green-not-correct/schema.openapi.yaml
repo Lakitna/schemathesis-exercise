@@ -1,0 +1,93 @@
+openapi: 3.0.0
+info:
+  title: Comics by ID API (training)
+  version: 1.0.0
+  description: |
+    A precise contract: every documented status code, typed fields, required
+    properties. There is nothing for Schemathesis's built-in checks to complain
+    about - which is exactly the point of this exercise.
+servers:
+  - url: http://127.0.0.1:5002
+paths:
+  /{comicId}/info:
+    get:
+      operationId: getComic
+      description: Fetch a comic by its id.
+      parameters:
+        - in: path
+          name: comicId
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 3000
+      responses:
+        "200":
+          description: The requested comic.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/comic"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "500":
+          $ref: "#/components/responses/Problem"
+components:
+  schemas:
+    comic:
+      type: object
+      required:
+        - num
+        - title
+        - img
+      properties:
+        num:
+          type: integer
+        title:
+          type: string
+        safe_title:
+          type: string
+        year:
+          type: string
+        month:
+          type: string
+        day:
+          type: string
+        img:
+          type: string
+        alt:
+          type: string
+        link:
+          type: string
+        news:
+          type: string
+        transcript:
+          type: string
+    problem:
+      type: object
+      required:
+        - status
+        - title
+      additionalProperties: true
+      properties:
+        status:
+          type: integer
+          minimum: 100
+          maximum: 599
+        title:
+          type: string
+        type:
+          type: string
+        detail:
+          type: string
+        instance:
+          type: string
+  responses:
+    Problem:
+      description: Error
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/problem"

@@ -1,0 +1,3 @@
+# Keep the run focused; undocumented-method probing is not part of this exercise.
+[phases.coverage]
+unexpected-methods = []
