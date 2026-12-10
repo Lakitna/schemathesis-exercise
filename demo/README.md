@@ -38,8 +38,7 @@
 
 5. Run Schemathesis in a second terminal, with the server log in view
 
-   Open a second terminal in `demo` (right-click the folder > `Open in Integrated
-Terminal`, or `cd demo` from the repo root) and rename its tab to `schemathesis`.
+   Open a second terminal in `demo` and optionally rename its tab to `schemathesis`.
 
    Note: Authorization in `./schemathesis.toml`
 
@@ -47,7 +46,9 @@ Terminal`, or `cd demo` from the repo root) and rename its tab to `schemathesis`
    uv run st run ./api/xkcd/schema.openapi.yaml --url http://127.0.0.1:5000
    ```
 
-6. Run with pytest in that same second terminal
+6. Run with pytest in the second terminal while showing the first terminal
+
+   The first terminal shows the server log stream.
 
    ```shell
    uv run pytest test/xkcd.py -vv
