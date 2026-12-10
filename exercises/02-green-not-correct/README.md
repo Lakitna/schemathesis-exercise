@@ -6,7 +6,14 @@ built-in checks are completely silent about it. Let's find out why.
 
 ## 1. Start the API
 
-Open a new command line in the current folder (`./exercises/01-align-both-ways`).
+Open a terminal in `exercises/02-green-not-correct`:
+
+- Right-click the folder in the VS Code Explorer and choose
+  `Open in Integrated Terminal`, or
+- Open a terminal at the repo root and run
+  `cd exercises/02-green-not-correct`.
+
+Rename this terminal tab to `api` (right-click the tab > `Rename`).
 
 ```shell
 uv run py app.py
@@ -16,7 +23,9 @@ Keep this terminal open - you can watch requests stream by.
 
 ## 2. Run Schemathesis
 
-Open a second command line in the current folder (`./exercises/01-align-both-ways`).
+Open a second terminal in the same folder (`exercises/02-green-not-correct`) and
+rename its tab to `schemathesis`. A new terminal starts at the repo root, so
+right-click the folder again or run `cd exercises/02-green-not-correct` here too.
 
 ```shell
 uv run st run ./schema.openapi.yaml --url http://127.0.0.1:5002

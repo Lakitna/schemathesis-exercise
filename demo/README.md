@@ -1,12 +1,14 @@
 # Schemathesis demo
 
-1. Open demo folder in CLI
+1. Open a terminal in the `demo` folder
+
+   From the repo root:
 
    ```shell
-   cd ./demo
+   cd demo
    ```
 
-   Open in vscode
+   Then open it in VS Code, if you want to:
 
    ```shell
    code .
@@ -24,6 +26,8 @@
    uv run py -m api
    ```
 
+   Keep this terminal open - the next steps need the server running.
+
 4. Show the server working
 
    ```shell
@@ -32,7 +36,9 @@
    curl -v -H "Authorization: Bearer super-secret" http://127.0.0.1:5000/614/info
    ```
 
-5. Run with Schemathesis CLI while showing server log stream
+5. Run Schemathesis in a second terminal, with the server log in view
+
+   Open a second terminal in `demo` and optionally rename its tab to `schemathesis`.
 
    Note: Authorization in `./schemathesis.toml`
 
@@ -40,7 +46,9 @@
    uv run st run ./api/xkcd/schema.openapi.yaml --url http://127.0.0.1:5000
    ```
 
-6. Run with pytest while showing server log stream
+6. Run with pytest in the second terminal while showing the first terminal
+
+   The first terminal shows the server log stream.
 
    ```shell
    uv run pytest test/xkcd.py -vv
