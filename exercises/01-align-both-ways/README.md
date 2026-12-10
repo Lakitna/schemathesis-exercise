@@ -11,14 +11,7 @@ some in the schema.
 
 ## 1. Start the API
 
-Open a terminal in `exercises/01-align-both-ways`:
-
-- Right-click the folder in the VS Code Explorer and choose
-  `Open in Integrated Terminal`, or
-- Open a terminal at the repo root and run
-  `cd exercises/01-align-both-ways`.
-
-Rename this terminal tab to `api` (right-click the tab > `Rename`).
+Open a new command line in the current folder (`./exercises/01-align-both-ways`).
 
 ```shell
 uv run py app.py
@@ -28,9 +21,7 @@ Keep this terminal open - you can watch requests stream by.
 
 ## 2. Run Schemathesis
 
-Open a second terminal in the same folder (`exercises/01-align-both-ways`) and
-rename its tab to `schemathesis`. A new terminal starts at the repo root, so
-right-click the folder again or run `cd exercises/01-align-both-ways` here too.
+Open a second command line in the current folder (`./exercises/01-align-both-ways`).
 
 ```shell
 uv run st run ./schema.openapi.yaml --url http://127.0.0.1:5001
