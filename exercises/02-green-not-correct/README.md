@@ -6,7 +6,7 @@ built-in checks are completely silent about it. Let's find out why.
 
 ## 1. Start the API
 
-Open a new command line in the current folder (`./exercises/01-align-both-ways`).
+Open a new command line in the current folder (`./exercises/02-green-not-correct`).
 
 ```shell
 uv run py app.py
@@ -16,7 +16,7 @@ Keep this terminal open - you can watch requests stream by.
 
 ## 2. Run Schemathesis
 
-Open a second command line in the current folder (`./exercises/01-align-both-ways`).
+Open a second command line in the current folder (`./exercises/02-green-not-correct`).
 
 ```shell
 uv run st run ./schema.openapi.yaml --url http://127.0.0.1:5002
