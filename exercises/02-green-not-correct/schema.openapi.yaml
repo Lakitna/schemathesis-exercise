@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  title: Comics by ID API (training)
+  title: Comics API (exercise 2)
   version: 1.0.0
   description: |
     A precise contract: every documented status code, typed fields, required
