@@ -8,11 +8,21 @@ app = Flask(__name__)
 
 @app.errorhandler(Exception)
 def handle_error_last_resort(_):
+    """
+    Error handler for 500 errors.
+
+    This function is called if all is lost and we have literally 0 other options.
+    """
     return handle_server_error(InternalServerError())
 
 
 @app.errorhandler(500)
 def handle_server_error(err: HTTPException):
+    """
+    Error handler for all 500 errors.
+
+    This function is called when we know we want to return a status code 500 response.
+    """
     return problem(err.code, err.name)
 
 
@@ -20,11 +30,22 @@ def handle_server_error(err: HTTPException):
 @app.errorhandler(401)
 @app.errorhandler(403)
 def handle_client_error(err: HTTPException):
+    """
+    Error handler for the client errors that carry a request path.
+
+    This function is called when we need to return a functional error message.
+    """
     return problem(err.code, err.name, instance=request.path)
 
 
 @app.errorhandler(404)
 def handle_not_found(err: HTTPException):
+    """
+    Error handler for 404 errors.
+
+    A 404 on this API can mean 'not authorized', so the authorization header is checked before
+    the regular client error response is returned.
+    """
     auth_err = auth_error()
     if auth_err is not None:
         return auth_err
@@ -33,24 +54,46 @@ def handle_not_found(err: HTTPException):
 
 @app.errorhandler(405)
 def handle_method_not_allowed(err: HTTPException):
+    """
+    Error handler for 405 errors.
+
+    Returns the functional error message and tells the user that this API only speaks GET.
+    """
     response = problem(err.code, err.name, instance=request.path)
     response.headers.add("allow", "GET")
     return response
 
 
 def auth_error() -> Response | None:
+    """
+    Check the `Authorization` header of the current request.
+
+    Returns `None` when the request is allowed. Otherwise this function returns the error response
+    that should be sent to the user.
+    """
     auth_header = request.headers.get("Authorization")
 
     if auth_header is None:
-        return problem(401, "Unauthorized", instance=request.path)
+        return problem(
+            status=401,
+            title="Unauthorized",
+            instance=request.path,
+        )
 
     if auth_header == "Bearer super-secret":
         return None
 
-    return problem(403, "Forbidden", instance=request.path)
+    return problem(
+        status=403,
+        title="Forbidden",
+        instance=request.path,
+    )
 
 
 def require_auth():
+    """
+    Make sure the current request is authorized.
+    """
     response = auth_error()
     if response is not None:
         abort(response)
@@ -58,6 +101,11 @@ def require_auth():
 
 @app.get("/info")
 def info():
+    """
+    Handle GET calls to `/info`
+
+    When a user makes a call to `GET /info`, this function handles it.
+    """
     require_auth()
 
     return {
@@ -77,10 +125,21 @@ def info():
 
 @app.get("/<int:comicId>/info")
 def comic(comicId):
+    """
+    Handle GET calls to `/<comicId>/info`
+
+    When a user makes a call to `GET /614/info`, this function handles it.
+
+    The `<comicId>` in the request path is stored in the `comicId` variable as an int.
+    """
     require_auth()
 
     if comicId < 1:
-        return problem(400, "Comic ID too low", instance=request.path)
+        return problem(
+            status=400,
+            title="Comic ID too low",
+            instance=request.path,
+        )
     if comicId > 2**31:
         raise Exception("Overflow for 32-bit signed int")
         # return problem(400, "Comic ID too high", instance=request.path)

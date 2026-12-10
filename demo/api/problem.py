@@ -4,6 +4,11 @@ from flask import Response
 
 
 def problem(status, title, type=None, detail=None, instance=None, **kwargs) -> Response:
+    """
+    RFC 7807 application/problem+json error body.
+
+    RFC 7807: A standardized way of returning a API errors. Also known as 'Problem JSON'.
+    """
     body = kwargs
     body["status"] = status
     body["title"] = title
